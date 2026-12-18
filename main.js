@@ -1,0 +1,42 @@
+const age = 20;
+const userName = 'Ася';
+const isActive = true;
+const tags = ['js', 'node', 'es2020'];
+const user = { name: 'Ася', age: 20, role: 'student' };
+
+console.log('age:', age, '| typeof:', typeof age);
+console.log('userName:', userName, '| typeof:', typeof userName);
+console.log('isActive:', isActive, '| typeof:', typeof isActive);
+console.log('tags:', tags, '| typeof:', typeof tags, '| Array.isArray:', Array.isArray(tags));
+console.log('user:', user, '| typeof:', typeof user);
+
+let counter = 1;
+console.log('До переприсвоєння: counter =', counter);
+counter = 2;
+console.log('Після переприсвоєння: counter =', counter);
+
+const profile = { name: 'Ася', score: 10 };
+console.log('До мутації: profile.score =', profile.score);
+profile.score = 20;
+console.log('Після мутації: profile.score =', profile.score);
+
+const formattedPrice = (19.5).toFixed(2);
+console.log('Результат:', formattedPrice);
+console.log('Тип результату:', typeof formattedPrice);
+
+const invalidNumber = Number('abc');
+console.log('Number("abc") =', invalidNumber);
+console.log('Number.isNaN(invalidNumber) =', Number.isNaN(invalidNumber));
+
+// 1 + 1n дає TypeError: Number і BigInt не можна змішувати без явного перетворення
+try {
+  console.log(1 + 1n);
+} catch (error) {
+  console.log('Number + BigInt ->', error.name);
+}
+
+const big = 123n;
+const bigPlusOne = big + 1n;
+console.log('Початкове значення:', big);
+console.log('Результат big + 1n:', bigPlusOne);
+console.log('Дорівнює 124n:', bigPlusOne === 124n);
